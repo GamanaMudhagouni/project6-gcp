@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>College Inquiry Chatbot</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 70%;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1f4e79;
+        }
+
+        h2 {
+            color: #1f4e79;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            background-color: #1f4e79;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #163a5a;
+        }
+
+        .box {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #eef4fb;
+            border-left: 5px solid #1f4e79;
+            border-radius: 8px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: gray;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>College Inquiry Chatbot</h1>
+
+    <!-- USER INPUT FORM -->
+    <form method="POST">
+
+        <label>User First Name</label>
+        <input type="text" name="first_name" value="{{ first_name }}" required>
+
+        <label>User Last Name</label>
+        <input type="text" name="last_name" value="{{ last_name }}" required>
+
+        <label>User Email Address</label>
+        <input type="email" name="email" value="{{ email }}" required>
+
+        <h2>Select a Question</h2>
+
+        <select name="question" required>
+            <option value="">-- Choose a question --</option>
+            {% for question in questions %}
+                <option value="{{ question }}" {% if question == selected_question %}selected{% endif %}>
+                    {{ question }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Ask Question</button>
+    </form>
+
+    <!-- RESPONSE SECTION -->
+    {% if answer %}
+    <div class="box">
+        <h2>Chatbot Response</h2>
+        <p><strong>Question:</strong> {{ selected_question }}</p>
+        <p><strong>Answer:</strong> {{ answer }}</p>
+    </div>
+
+    <!-- CONCLUSION SECTION -->
+    <div class="box">
+        <h2>Chatbot Conclusion</h2>
+
+        <p><strong>User First Name:</strong> {{ first_name }}</p>
+        <p><strong>User Last Name:</strong> {{ last_name }}</p>
+        <p><strong>User Email:</strong> {{ email }}</p>
+
+        <hr>
+
+        <p><strong>Chatbot Creator:</strong> {{ creator_first_name }} {{ creator_last_name }}</p>
+        <p><strong>School Email:</strong> {{ creator_email }}</p>
+    </div>
+    {% endif %}
+
+    <div class="footer">
+        <p>Powered by Flask + Google Cloud</p>
+    </div>
+
+</div>
+
+</body>
+</html>
